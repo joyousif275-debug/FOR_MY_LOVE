@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Love Story 💖</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+color:white;
+background:linear-gradient(-45deg,#ff4d6d,#ff99ac,#ff758f,#ffb3c1);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.page{display:none;}
+.active{display:block;}
+
+.container{
+padding:20px;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+input{
+padding:10px;
+border:none;
+border-radius:10px;
+font-size:18px;
+}
+
+button{
+margin-top:10px;
+padding:12px 20px;
+border:none;
+border-radius:12px;
+font-size:18px;
+background:red;
+color:white;
+cursor:pointer;
+}
+
+.box{
+background:rgba(0,0,0,0.25);
+padding:12px;
+margin:10px;
+border-radius:15px;
+width:90%;
+}
+
+#msg{
+margin-top:15px;
+white-space:pre-wrap;
+font-size:18px;
+min-height:200px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== PAGE 1 LOGIN ===== -->
+<div id="p1" class="page active">
+<div class="container">
+
+<h1>💖 Enter Password 💖</h1>
+
+<input type="password" id="pass">
+<button onclick="login()">Open 💖</button>
+
+</div>
+</div>
+
+<!-- ===== PAGE 2 TIMER ===== -->
+<div id="p2" class="page">
+<div class="container">
+
+<h1>💖 Our Time Together 💖</h1>
+
+<div class="box">
+From 28/6/2024:
+<div id="t1"></div>
+</div>
+
+<div class="box">
+From 7/7/2024:
+<div id="t2"></div>
+</div>
+
+<button onclick="goNext()">🎁 Surprise</button>
+
+</div>
+</div>
+
+<!-- ===== PAGE 3 MESSAGE ===== -->
+<div id="p3" class="page">
+<div class="container">
+
+<h1>لسه مكملين 💍</h1>
+
+<div id="msg"></div>
+
+<h2>بحبك 💗</h2>
+
+</div>
+</div>
+
+<script>
+
+// ===== PASSWORD =====
+function login(){
+let p=document.getElementById("pass").value;
+if(p==="28/6"){
+show(2);
+startTimer();
+}else{
+alert("Wrong Password 😢");
+}
+}
+
+// ===== PAGE SWITCH =====
+function show(n){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("p"+n).classList.add("active");
+}
+
+// ===== TIMER =====
+function startTimer(){
+
+function update(){
+
+let d1=new Date("2024-06-28");
+let d2=new Date("2024-07-07");
+let now=new Date();
+
+function format(ms){
+let sec=Math.floor(ms/1000)%60;
+let min=Math.floor(ms/1000/60)%60;
+let hr=Math.floor(ms/1000/60/60)%24;
+let day=Math.floor(ms/1000/60/60/24);
+
+return `${day} days ${hr} hours ${min} minutes ${sec} seconds`;
+}
+
+document.getElementById("t1").innerText=format(now-d1);
+document.getElementById("t2").innerText=format(now-d2);
+
+}
+setInterval(update,1000);
+update();
+
+}
+
+// ===== NEXT PAGE =====
+function goNext(){
+show(3);
+startMessage();
+}
+
+// ===== TYPEWRITER =====
+function typeWriter(text,i=0){
+if(i<text.length){
+document.getElementById("msg").innerHTML+=text[i];
+setTimeout(()=>typeWriter(text,i+1),35);
+}
+}
+
+// ===== MESSAGE =====
+function startMessage(){
+
+let text = `مش عارف ابدا منين ولا منين بس النهارده يوم مميز النهاردههههه 😍😍
+
+28/6/2026 يعني خلاص بقالنا سنتيننن عارفه يعني ايه سنتين مش عارف اقول ايه بس يارب عقبال سنين كتير سوا و ونحقق كل الي نفسنا فيه يارب و تبق بتاعتي بقي 😔🤲🏻💗💗
+
+انا قررت اعمل حاجه مختلفه المره دي و يارب تفاجأك يا قلبي و يارب نفضل سوا طول العمر بحبك اوي اوي وربنا ميحرمنيش منك ابدا بجد يارب و يجي اليوم الي اجي اخطبك و اخدك من وسطهم كدا 😂🤲🏻
+
+مش متخيل ان بقالنا سنتين مع بعض عديناهم بكل المشاكل و كل حاجه وحشه و اتفرقنا و اتجمعنا تاني و برضو ملناش غير بعض و يارب نكون كدا دايما 🤲🏻💗💗
+
+مش عارف اقول ايه تاني بس بجد انا مبسوط فشخ و ربنا ميحرمنيش منك ابدا يارب بحبك اوي يا مزتي 😍💍💗💗💗`;
+
+typeWriter(text);
+
+}
+
+</script>
+
+</body>
+  </html>
